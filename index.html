@@ -1551,8 +1551,18 @@ function advanceExploreTurn(){
  run.turnSerial=(Number(run.turnSerial)||0)+1;
  run.turn++;
  if(run.floor===3&&run.location==='rouge'&&run.broadcastQuestState!=='complete'&&Math.random()<0.2){
-  const redGodWhispers=['...욕망하라. 그리하면 걸쳐질 것이다.','욕망하여라... 걸친 만큼, 그대는 그 이상이 되리니.','욕망하라. 욕망은 그대를 이롭게 바꾼다.'];
-  showRedGodVoice(redGodWhispers[Math.floor(Math.random()*redGodWhispers.length)],null,3000);
+  const redGodWhisperParts={
+   front:['욕망하라','걸쳐라','탐식하라','긁어내라','씹어 삼켜라','먹어라','소비하라'],
+   middle:['그리하면','그러면','그대를','르루주를 위해','필시','그.....면...(목소리가 끊겼다.)'],
+   ending:['걸쳐지리라.','소비되리라.','영광되리라.','욕망하라.','소비하라.','걸쳐라.','모든 걸 뜯어먹어라.','남김없이 섭취하라.','아무것도 남기지 말라.','모두 채워나가라.','백화점을 뜯어먹어라.','욕망대로 행동하라.','허기를 채워라.','.......라...(목소리가 늘어졌다.)']
+  };
+  const pickRedGodPart=parts=>parts[Math.floor(Math.random()*parts.length)];
+  const whisperPartCount=2+Math.floor(Math.random()*3);
+  const redGodWhisper=[pickRedGodPart(redGodWhisperParts.front)];
+  if(whisperPartCount>=3)redGodWhisper.push(pickRedGodPart(redGodWhisperParts.middle));
+  for(let part=2;part<whisperPartCount;part++)redGodWhisper.push(pickRedGodPart(redGodWhisperParts.ending));
+  redGodWhisper.push(pickRedGodPart(redGodWhisperParts.ending));
+  showRedGodVoice(redGodWhisper.join(' '),null,3500);
  }
  if(state?.p&&state.p.hp>0){const symbolicRegen=Math.floor(Math.max(0,state.p.max-state.p.hp)*0.15);if(symbolicRegen>0){const recovered=heal(state.p,symbolicRegen,250);if(recovered)run.logs.push(`상징계 자연회복 · 잃은 체력의 15%, 체력 ${recovered} 회복`);}}
  if(run.turn>run.length){
