@@ -1560,7 +1560,7 @@ function advanceExploreTurn(){
   const whisperPartCount=2+Math.floor(Math.random()*3);
   const redGodWhisper=[pickRedGodPart(redGodWhisperParts.front)];
   if(whisperPartCount>=3)redGodWhisper.push(pickRedGodPart(redGodWhisperParts.middle));
-  for(let part=2;part<whisperPartCount;part++)redGodWhisper.push(pickRedGodPart(redGodWhisperParts.ending));
+  for(let part=2;part<whisperPartCount-1;part++)redGodWhisper.push(pickRedGodPart(redGodWhisperParts.ending));
   redGodWhisper.push(pickRedGodPart(redGodWhisperParts.ending));
   showRedGodVoice(redGodWhisper.join(' '),null,3500);
  }
