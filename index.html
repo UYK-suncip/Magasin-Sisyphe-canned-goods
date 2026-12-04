@@ -1522,7 +1522,7 @@ if(a.kind==='outdatedAsk'){
   run.floor=destination;run.season=1;run.turn=1;run.length=5+Math.floor(Math.random()*3);
   run.seasonShops={};run.location=destination===3?'corridor':destination===1?'beautyLobby':'corridor';
   run.locationEntryPending=false;run.floor3MovementUnlocked=destination===3;
-  if(destination===3){run.locationLastVisitedTurn={corridor:Number(run.turnSerial)||0};run.floor3EventSeen={};}
+  if(destination===3){run.locationLastVisitedTurn={corridor:Number(run.turnSerial)||0};run.lastLocationMoveTurnSerial=Number(run.turnSerial)||0;run.floor3EventSeen={};}
   run.logs.push(`— 에스컬레이터를 통해 ${getFloorDisplayName(destination)} 이동 —`);
   if(destination===2)run.event={title:'공사 중인 2층',text:'무언가 대규모의 공사 중인 것 같다. 르카키 직원이 공사 구역을 정리하고 있다.',actions:[{name:'공사 구역을 빠져나간다.',desc:'에스컬레이터를 타고 3층으로 향한다.',kind:'continueFloor'},{name:'주변을 둘러본다.',desc:'2층을 더 탐색한다.',kind:'pass'}]};
   else nextExploreEvent();
