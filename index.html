@@ -1615,15 +1615,16 @@ function handmadeItemEffectText(){
  return effects.join(' · ')||'기본 효과 없음';
 }
 function renderClothStatUpgrades(box){
- const faction=run.factionChoice,cloth=faction==='르루주'?'leatherFabric':'renoirFabric',clothName=faction==='르루주'?'가죽 옷감':'원단 옷감',mats=run.materials||{},u=run.clothStatUpgrades||(run.clothStatUpgrades={});
+ const faction=run.factionChoice,cloth=faction==='르루주'?'leatherFabric':'renoirFabric',mats=run.materials||{},u=run.clothStatUpgrades||(run.clothStatUpgrades={});
  const stats=[['statusDamageTakenReduction','상태이상으로 받는 피해 -2%',3],['enemyStatusDamageIncrease','적이 상태이상으로 받는 피해 +2%',3],['victoryHeal','전투 승리 시 회복 +5%',2],['maxHpPercent','최대 체력 +1%',4],['attackPercent','공격력 +1%',4]];
- const card=[...box.querySelectorAll('.handmade-item-card')].find(x=>x.querySelector('h3')?.textContent==='오트쿠튀르 · 옷감 강화');if(!card)return;card.insertAdjacentHTML('beforeend',`<div class="handmade-upgrade-divider"></div><h4>옷감 소모 강화</h4><div class="meta">${clothName} ${Number(mats[cloth])||0}개 보유 · 구매한 강화는 누적 적용됩니다.</div>${stats.map(([key,label,cost])=>`<div class="handmade-actions"><span>${label} · 누적 ${Number(u[key])||0}회</span><button class="secondary" data-cloth-stat-upgrade="${key}" data-cost="${cost}" ${(Number(mats[cloth])||0)<cost?'disabled':''}>${cost}개 사용</button></div>`).join('')}`);
- box.querySelectorAll('[data-cloth-stat-upgrade]').forEach(btn=>btn.addEventListener('click',()=>{
+ const card=[...box.querySelectorAll('.handmade-item-card')].find(x=>x.querySelector('h3')?.textContent==='오트쿠튀르 · 옷감 강화');if(!card)return;
+ card.insertAdjacentHTML('beforeend',stats.map(([key,label,cost])=>`<div class="handmade-actions"><span>${label} · 누적 ${Number(u[key])||0}회</span><button class="secondary" data-cloth-stat-upgrade="${key}" data-cost="${cost}" ${(Number(mats[cloth])||0)<cost?'disabled':''}>${cost}개 사용</button></div>`).join(''));
+ card.querySelectorAll('[data-cloth-stat-upgrade]').forEach(btn=>btn.addEventListener('click',()=>{
   const key=btn.dataset.clothStatUpgrade,cost=Number(btn.dataset.cost)||0;
   run.materials=run.materials||{};run.clothStatUpgrades=run.clothStatUpgrades||{};
   if((Number(run.materials[cloth])||0)<cost)return;
   run.materials[cloth]-=cost;run.clothStatUpgrades[key]=(Number(run.clothStatUpgrades[key])||0)+1;
-  applyItemStats();run.logs.push(`옷감 스탯 강화 · ${stats.find(x=>x[0]===key)[1]} · ${clothName} ${cost}개 사용`);
+  applyItemStats();run.logs.push(`옷감 강화 · ${stats.find(x=>x[0]===key)[1]} · ${cost}개 사용`);
   renderHandmadePanel();renderInventory();renderExplore();
  }));
 }
