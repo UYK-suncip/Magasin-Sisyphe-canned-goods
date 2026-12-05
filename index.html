@@ -1164,7 +1164,7 @@ function getFloor1LocationEvent(){
   if(!run.shopDefeated.renoir)return makeShopEvent('renoir');
  }
  if(location==='rougeContemporary'&&run.locationEntryPending){
-  run.rougeContemporaryFixedEventSeen=true;run.shopIntroduced.rouge=true;
+  run.rougeContemporaryFixedEventSeen=true;run.shopIntroduced.rouge=true;run.qualiaEncountered=true;
   if(!run.shopDefeated.rouge)return makeShopEvent('rouge');
  }
  if(location==='beautyLobby'&&(run.shopIntroduced.rougeBoutique||run.shopIntroduced.rouge)&&!run.shopDefeated.rougeBoutique)return {shopKey:'rougeBoutique',title:'르루주 부티크',text:'르루주의 부티크 상품들이 진열되어 있다.',actions:[{name:'상품을 둘러본다.',desc:'부티크 상품 목록을 연다.',kind:'visit'},{name:'계속한다.',desc:'탐색을 이어간다.',kind:'continue'}]};
