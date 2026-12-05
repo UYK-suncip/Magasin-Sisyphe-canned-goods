@@ -994,6 +994,7 @@ function getFloor3LocationEvent(){
  if(location==='rouge'&&run.rougeBoutiqueShopUnlocked&&Math.random()<.16){const sunny=Math.random()<.5;return {combat:true,title:sunny?'르루주의 햇살':'르루주 부티크 점원',text:sunny?'르루주 부티크 안쪽에서 르루주[햇살]이 다가온다.':'르루주 부티크 안쪽에서 르루주 점원이 다가온다.',actions:[{name:sunny?'르루주[햇살]과 전투한다.':'르루주 점원과 전투한다.',desc:'부티크에서 무작위로 조우한다.',kind:'combat',enemy:sunny?'rougeSunClerk':'rougeClerk'}]};}
 
  
+ if(Math.random()<0.035){const gold=getGoldenMaterialInfo();return {title:gold.name,text:`벽에 가있는 균열에서 황금빛 조각이 몇개 굴러떨어진다.\n\n“영롱하고.. 탐스러운 황금빛이야”\n\n“${gold.name}이라면..!!”\n\n어느샌가 고객들이 모여들어 황금빛 조각을 하나둘 줍기 시작한다.`,actions:[{name:'주워간다.',desc:`${gold.name} 1개 60% · 2개 25% · 3개 15% 확률로 획득`,kind:'goldLeather'},{name:'무시하고 지나간다.',desc:'아무일도 없었다.',kind:'pass'}]};}
  const place=floor3Locations[location]?.name||'장소';
  return {title:place,text:`${place}을 둘러본다. 이번 턴에 정해진 별도의 사건은 없다.`,actions:[{name:'계속한다.',desc:'탐색을 이어간다.',kind:'continue'}]};
 }
@@ -1140,7 +1141,7 @@ function getFloor1LocationEvent(){
  const location=run.location||'beautyCorridor';
  run.shopIntroduced=run.shopIntroduced||{};
  run.shopDefeated=run.shopDefeated||{};
- if(location==='spaCorridor'&&run.locationEntryPending&&!run.duboisEventSeen&&!hasPassive('이방인')){run.duboisEventSeen=true;return {title:'뒤부아',text:'"아, 안녕하세요!"\n\n얼굴에 화상 흉터가 있는 누군가가 당신에게 말을 걸어왔다.\n\n"전 시지프형을 받고 이곳에 왔는데 여기가 뭐하는 곳인지 모르겠어요."\n\n"보통 감옥은 간수도 있고 갑갑하지 않나요? 이렇게 자유롭게 돌아다닐 수있는 감옥은 처음봐요."\n\n"그래서 말인데 이곳이 어떤곳인지 설명 좀 해주실수있나요?"\n\n... 말이 좀 많은 것 같다.',actions:[{name:'설명해준다.',desc:'일반 판정 · d100 · 70 이상 성공',tooltip:'d100 판정에 이방인 보정이 적용됩니다. 최종 판정값 70 이상이면 성공합니다.',kind:'duboisExplain'},{name:'옷감으로 써도 되냐고 물어본다.',desc:'경험치 5 획득',kind:'duboisFabric'},{name:'무시한다.',desc:'아무 일도 일어나지 않는다.',kind:'pass'}]};}
+ if(location==='spaCorridor'&&run.locationEntryPending&&!run.duboisEventSeen&&!run.duboisEncountered&&!hasPassive('이방인')){run.duboisEventSeen=true;run.duboisEncountered=true;return {title:'뒤부아',text:'"아, 안녕하세요!"\n\n얼굴에 화상 흉터가 있는 누군가가 당신에게 말을 걸어왔다.\n\n"전 시지프형을 받고 이곳에 왔는데 여기가 뭐하는 곳인지 모르겠어요."\n\n"보통 감옥은 간수도 있고 갑갑하지 않나요? 이렇게 자유롭게 돌아다닐 수있는 감옥은 처음봐요."\n\n"그래서 말인데 이곳이 어떤곳인지 설명 좀 해주실수있나요?"\n\n... 말이 좀 많은 것 같다.',actions:[{name:'설명해준다.',desc:'일반 판정 · d100 · 70 이상 성공',tooltip:'d100 판정에 이방인 보정이 적용됩니다. 최종 판정값 70 이상이면 성공합니다.',kind:'duboisExplain'},{name:'옷감으로 써도 되냐고 물어본다.',desc:'경험치 5 획득',kind:'duboisFabric'},{name:'무시한다.',desc:'아무 일도 일어나지 않는다.',kind:'pass'}]};}
  if(location==='spa'){
   run.spaFixedEventStage=Number.isInteger(run.spaFixedEventStage)?run.spaFixedEventStage:((run.outdatedClothesEventSeen||run.items.includes('outdatedRougeClothes'))?1:0);
   if(run.spaFixedEventStage===0){
