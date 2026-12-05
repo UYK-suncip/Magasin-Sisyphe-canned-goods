@@ -585,10 +585,10 @@ function spendChargeFamily(target,amount=Infinity){
   const available=Math.max(0,Number(target.kw[key])||0);
   const take=Math.min(available,remaining);
   if(!take)continue;
-  if(key==='표류 관성')spendTailorDrift(target,take);
+  if(key==='표류 관성'){spendTailorDrift(target,take);recordChargeFamilySpend(target,'충전',take);}
   else if(key==='보존')spendPreservation(target,take);
   else if(key==='맥동')spendDirectorPulse(target,take);
-  else {target.kw[key]=Math.max(0,available-take);if(key==='충전')recordChargeFamilySpend(target,'충전',take);}
+  else {target.kw[key]=Math.max(0,available-take);if(key==='충전'||key==='정화')recordChargeFamilySpend(target,'충전',take);}
   remaining-=take;spent+=take;
  }
  return spent;
