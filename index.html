@@ -1666,7 +1666,7 @@ function advanceExploreTurn(){
   }
   if(run.season>5){
    run.season=1;
-   if(![1,-2,4].includes(Number(run.floor))){
+   if(Number(run.floor)!==1){
     run.turn=1;run.length=5+Math.floor(Math.random()*3);run.seasonName=getSeasonName();
     if(run.floor===3)run.floor3EventSeen={};
     run.logs.push(`— ${getFloorDisplayName()}의 5시즌 주기 종료 · 에스컬레이터 운행 —`);
