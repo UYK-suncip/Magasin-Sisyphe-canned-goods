@@ -1809,9 +1809,7 @@ $('openDeckLobby').onclick=()=>openDeckManager(false);$('openDeckExplore').oncli
  $('renoirMode').classList.remove('mode-added');$('chefMode').classList.remove('mode-added');
  $('modeNotice').textContent='게임 데이터가 초기화되었습니다.';
  render();renderDeckManager();
-};shuffleSeasonNames();state=fresh();$('game').classList.add('hidden');$('explore').classList.add('hidden');$('eventModal')?.classList.add('hidden');$('inventoryModal')?.classList.add('hidden');$('eventResultModal')?.classList.add('hidden');$('gameOverModal')?.classList.add('hidden');$('intro').classList.remove('hidden');$('next').classList.add('hidden');$('feed').innerHTML='';$('seasonLog').innerHTML='';$('eventTitle').textContent='백화점의 소음';$('eventText').textContent='새로운 탐색을 시작해 보자.';render();}};
-
-
+};
 /* Procedural sound effects: generated locally with Web Audio; no external files required. */
 (function(){
  let audioCtx=null, muted=false;const diceRollAudio=new Audio('assets/audio/dice-roll.mp3');diceRollAudio.preload='auto';diceRollAudio.volume=0.28;
