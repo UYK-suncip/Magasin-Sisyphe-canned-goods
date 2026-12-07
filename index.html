@@ -770,7 +770,7 @@ async function resolveFlanelVibrationBursts(target,count){
   log(`플라넬 · 진동폭발 ${i+1}/${total}회차 · 진동 ${vibration} 및 진동 - 반향 ${echoSpent} 소모, 추가 피해 ${dealt}`,'good');
  }
 }
-function rollCombatSpeed(unit){const spec=unit?.speedDice||{count:1,sides:Math.max(1,Number(unit?.speed)||1)};return sum(roll(Math.max(1,Number(spec.sides)||1),Math.max(0,Number(spec.count)||0)))+Math.max(0,Number(unit?.kw?.신속)||0)}
+function rollCombatSpeed(unit){const spec=unit?.speedDice||{count:1,sides:Math.max(1,Number(unit?.speed)||1)};return Math.max(0,sum(roll(Math.max(1,Number(spec.sides)||1),Math.max(0,Number(spec.count)||0)))+Math.max(0,Number(unit?.kw?.신속)||0)-Math.floor(Math.max(0,Number(unit?.kw?.라브젝트)||0)/2))}
 function combatSpeed(unit){return Number(unit?._roundSpeed)||0}
 function setActionMessage(message,type=''){const box=$('actionResult');if(!box)return;box.className='action-result '+type;box.innerHTML=`<strong>전투 기록</strong><span>${String(message).replace(/<[^>]*>/g,'')}</span>`;}
 async function strike(attacker,defender,card,isPlayer,chargeSpentAtUse=0,sharedAttack=null){
@@ -905,7 +905,7 @@ const testEnemyDeck=[
 ];
 function refreshTwoPieceAgendas(){if(state?.enemyType!=='twoPiece'||state.twoPieceAgendaRound===state.round)return;const max=Number(state.e.max)||1360,hp=Number(state.e.hp)||0,redDead=(Number(state.twoPieceRedHp)||0)<=0,blueDead=(Number(state.twoPieceBlueHp)||0)<=0;const thresholdCount=(hp<=max*.67?1:0)+(hp<=max*.34?1:0);const agendaCount=Math.min(twoPieceAgendaInfo.length,1+thresholdCount+(redDead||blueDead?1:0));const pool=[...twoPieceAgendaInfo];state.twoPieceAgendas=[];for(let i=0;i<agendaCount&&pool.length;i++){const pick=Math.floor(Math.random()*pool.length);state.twoPieceAgendas.push(pool.splice(pick,1)[0]);}state.twoPieceAgendaRound=state.round;log('끝나지 않는 회의 · 새 안건: '+state.twoPieceAgendas.map(x=>x.name).join(' / '),'bad');}
 async function startRound(){
- if(!state||state.done||actionLocked)return;state.usedPlayerCardIds=[];
+ if(!state||state.done||actionLocked)return;state.usedPlayerCardIds=[];if(run.items?.includes('jouissanceAutre')&&state.redGod&&state.redGod.hp>0){state.redGod.kw['고귀한 품격']=1;log('라 주이상스 오트르 · 붉은 신이 고귀한 품격을 얻는다.','good');}
  if(gameSettings.autoBattle&&state.selected.length===0){const hand=state.hand.map(id=>activeCombatDeck().find(c=>c.id===id)).filter(Boolean),pool=hand.filter(c=>c.cost<=state.light);let spent=0;state.selected=[];while(pool.length){const pick=Math.floor(Math.random()*pool.length),card=pool.splice(pick,1)[0];if(spent+card.cost<=state.light){state.selected.push(card.id);spent+=card.cost;}}}
  actionLocked=true;
  try{
