@@ -967,7 +967,7 @@ async function startRound(){
 }
 async function redGodCompanionAction(){
  const rg=state?.redGod;if(!rg||rg.hp<=0||state.done||state.e.hp<=0)return;
- if(run.items?.includes('jouissanceAutre')){rg.kw['고귀한 품격']=1;if(state.round%4===0){const skill={...testerCards.find(c=>c.id==='la_castration')};log('고귀한 품격 · 4턴 주기 자동 발동: 라 카스트라시옹','bad');await strike(rg,state.e,skill,false);return;}}
+ if(run.items?.includes('jouissanceAutre')){rg.kw['고귀한 품격']=1;if(state.round%4===0){const skill={...testerCards.find(c=>c.id==='la_castration')};log('고귀한 품격 · 4턴 주기 자동 발동: 라 카스트라시옹','bad');await strike(rg,state.e,skill,true);return;}}
  const life=Number(rg.kw.생동)||1,pulse=Number(rg.kw.맥동)||0,berserk=Number(rg.kw.폭주)||0,baptism=Math.max(0,Number(rg.kw['세례[적]'])||0);
  if(baptism)applyKw(rg,{출혈:baptism});
  const baseBonus=Math.floor(life/2)+(hasRedGodSunglasses()?Math.min(10,life):0)+(berserk>0?1:0)+(Number(rg.kw.위력증가)||0)+(Number(rg.kw.공격력증가)||0);
