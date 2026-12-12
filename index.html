@@ -797,7 +797,7 @@ function showCastrationSpikes(){
     spike.style.left=x+'px';spike.style.bottom=bottom+'vh';
     spike.style.setProperty('--spike-width',width+'px');spike.style.setProperty('--spike-height',height+'px');
     spike.style.setProperty('--spike-stretch',stretch);spike.style.setProperty('--spike-rise',(window.innerHeight*1.4+height*stretch+80)+'px');
-    let rotation=Math.random()*30-15;if(slots[i]===0)rotation=13;else if(slots[i]===count-1)rotation=-13;
+    let rotation=(i%2===0?1:-1)*(7+Math.random()*8);if(slots[i]===0)rotation=13;else if(slots[i]===count-1)rotation=-13;
     spike.style.setProperty('--spike-rotation',rotation+'deg');spike.style.transitionDuration=duration+'ms';
     layer.appendChild(spike);
     jobs.push(new Promise(done=>{setTimeout(()=>{
