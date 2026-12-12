@@ -793,8 +793,10 @@ function showCastrationSpikes(){
     const width=slotWidth*(.82+Math.random()*.34),height=width*crop.height/crop.width;
     const duration=650+Math.random()*400,delay=i*(230+Math.random()*210);
     const x=(slots[i]+.5)*slotWidth+(Math.random()-.5)*slotWidth*.48;
-    const bottom=-(4+Math.random()*18),stretch=1.65+Math.random()*.75;
-    spike.style.left=x+'px';spike.style.bottom=bottom+'vh';
+    const stretch=1.65+Math.random()*.75,renderedHeight=height*stretch;
+    const desiredTipY=window.innerHeight*(.12+Math.random()*.28);
+    const bottomPx=Math.min(-window.innerHeight*.025,desiredTipY+renderedHeight-window.innerHeight);
+    spike.style.left=x+'px';spike.style.bottom=bottomPx+'px';
     spike.style.setProperty('--spike-width',width+'px');spike.style.setProperty('--spike-height',height+'px');
     spike.style.setProperty('--spike-stretch',stretch);spike.style.setProperty('--spike-rise',(window.innerHeight*1.4+height*stretch+80)+'px');
     let rotation=(i%2===0?1:-1)*(7+Math.random()*8);if(slots[i]===0)rotation=13;else if(slots[i]===count-1)rotation=-13;
