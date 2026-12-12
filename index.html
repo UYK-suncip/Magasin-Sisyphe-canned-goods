@@ -808,17 +808,33 @@ function showCastrationSpikes(){
      spike.classList.add('risen');setTimeout(done,duration+40);
     },delay)}));
    }
-   Promise.all(jobs).then(()=>setTimeout(()=>{layer.remove();resolve()},1500));
+   Promise.all(jobs).then(()=>{layer.remove();resolve();});
   };
   source.onerror=()=>{layer.remove();resolve()};
   source.src='assets/effects/la_castration_spike.png';
  });
 }
 async function showCastrationRepeatCut(){
+ const app=document.querySelector('.app');let previousVisibility='';
+ const splitClones=[];
+ if(app){
+  const rect=app.getBoundingClientRect(),w=rect.width,h=rect.height,centerY=h/2,centerX=w/2,slope=-Math.tan(20*Math.PI/180);
+  const yLeft=centerY-slope*centerX,yRight=centerY-slope*(w-centerX);
+  const upperLeft=yLeft-2.66,upperRight=yRight-2.66,lowerLeft=yLeft+2.66,lowerRight=yRight+2.66;
+  previousVisibility=app.style.visibility;app.style.visibility='hidden';
+  for(const side of ['upper','lower']){
+   const clone=app.cloneNode(true);clone.removeAttribute('id');
+   Object.assign(clone.style,{position:'fixed',left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',margin:'0',zIndex:'1399',pointerEvents:'none',overflow:'hidden',visibility:'visible',transform:side==='upper'?'translate(-0.86px,-2.35px)':'translate(0.86px,2.35px)'});
+   const ul=Math.max(0,Math.min(100,upperLeft/h*100)),ur=Math.max(0,Math.min(100,upperRight/h*100)),ll=Math.max(0,Math.min(100,lowerLeft/h*100)),lr=Math.max(0,Math.min(100,lowerRight/h*100));
+   clone.style.clipPath=side==='upper'?'polygon(0 0,100% 0,100% '+ur+'%,0 '+ul+'%)':'polygon(0 '+ll+'%,100% '+lr+'%,100% 100%,0 100%)';
+   document.body.appendChild(clone);splitClones.push(clone);
+  }
+ }
  const layer=document.createElement('div');layer.className='castration-repeat-cut-layer';layer.setAttribute('aria-hidden','true');
  const black=document.createElement('div'),red=document.createElement('div');black.className='castration-repeat-black-cut';red.className='castration-repeat-red-line';layer.append(black,red);document.body.appendChild(layer);
  requestAnimationFrame(()=>requestAnimationFrame(()=>layer.classList.add('active')));
- await new Promise(resolve=>setTimeout(resolve,1850));layer.remove();
+ await new Promise(resolve=>{let settled=false;const finish=()=>{if(settled)return;settled=true;resolve();};red.addEventListener('animationend',finish,{once:true});setTimeout(finish,1900);});
+ layer.remove();splitClones.forEach(node=>node.remove());if(app)app.style.visibility=previousVisibility;
 }
 function combatSpeed(unit){return Number(unit?._roundSpeed)||0}
 function setActionMessage(message,type=''){const box=$('actionResult');if(!box)return;box.className='action-result '+type;box.innerHTML=`<strong>전투 기록</strong><span>${String(message).replace(/<[^>]*>/g,'')}</span>`;}
