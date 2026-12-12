@@ -808,7 +808,7 @@ function showCastrationSpikes(){
      spike.classList.add('risen');setTimeout(done,duration+40);
     },delay)}));
    }
-   Promise.all(jobs).then(()=>{layer.remove();resolve();});
+   Promise.all(jobs).then(()=>setTimeout(()=>{layer.remove();resolve();},1500));
   };
   source.onerror=()=>{layer.remove();resolve()};
   source.src='assets/effects/la_castration_spike.png';
