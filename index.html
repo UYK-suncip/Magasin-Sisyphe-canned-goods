@@ -777,7 +777,9 @@ function showCastrationSpikes(){
  layer.className='castration-spike-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
  for(let i=0;i<count;i++){
   const spike=document.createElement('img');spike.className='castration-spike';spike.alt='';spike.src='assets/effects/la_castration_spike.png';
-  const duration=760+Math.random()*520,delay=Math.random()*380,rotation=-13+Math.random()*26,left=4+Math.random()*92;
+  const segmentWidth=100/count,left=(i+(0.15+Math.random()*0.7))*segmentWidth;
+  const duration=760+Math.random()*520,delay=Math.random()*380;
+  const rotation=i===0?-(Math.random()*60):i===count-1?Math.random()*60:(Math.random()*120-60);
   spike.style.left=left+'%';spike.style.setProperty('--spike-rotation',rotation+'deg');spike.style.transitionDuration=duration+'ms';
   layer.appendChild(spike);
   jobs.push(new Promise(resolve=>{setTimeout(()=>{spike.classList.add('risen');setTimeout(resolve,duration+40)},delay)}));
