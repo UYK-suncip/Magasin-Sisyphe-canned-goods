@@ -819,7 +819,7 @@ async function showCastrationRepeatCut(){
  const splitClones=[];
  if(app){
   const rect=app.getBoundingClientRect(),w=rect.width,h=rect.height,centerY=h/2,centerX=w/2,slope=-Math.tan(20*Math.PI/180);
-  const yLeft=centerY-slope*centerX,yRight=centerY-slope*(w-centerX);
+  const yLeft=centerY-slope*centerX,yRight=centerY+slope*(w-centerX);
   const upperLeft=yLeft-2.66,upperRight=yRight-2.66,lowerLeft=yLeft+2.66,lowerRight=yRight+2.66;
   previousVisibility=app.style.visibility;app.style.visibility='hidden';
   for(const side of ['upper','lower']){
