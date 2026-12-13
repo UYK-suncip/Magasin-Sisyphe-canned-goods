@@ -777,7 +777,8 @@ function showCastrationSpikes(holdForRepeat=false){
  layer.className='castration-spike-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
  let firstRiseResolve,allRisenResolve,doneResolve,releaseResolve;
  const firstRise=new Promise(resolve=>firstRiseResolve=resolve);
- const allRisen=new Promise(resolve=>allRisenResolve=resolve);\n const done=new Promise(resolve=>doneResolve=resolve);
+ const allRisen=new Promise(resolve=>allRisenResolve=resolve);
+ const done=new Promise(resolve=>doneResolve=resolve);
  const release=new Promise(resolve=>releaseResolve=resolve);
  let firstRiseDone=false,removed=false;
  const remove=()=>{if(removed)return;removed=true;layer.remove();};
