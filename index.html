@@ -853,7 +853,7 @@ async function showCastrationRepeatCut(onBlackCut){
  });
  await new Promise(resolve=>{let settled=false;const finish=()=>{if(settled)return;settled=true;resolve();};red.addEventListener('animationend',finish,{once:true});setTimeout(finish,1550);});
  layer.classList.remove('active');layer.classList.add('white-sweep');
- await new Promise(resolve=>{let settled=false;const finish=()=>{if(settled)return;settled=true;resolve();};white.addEventListener('animationend',finish,{once:true});setTimeout(finish,350);});
+ await new Promise(resolve=>{let settled=false;const finish=()=>{if(settled)return;settled=true;resolve();};white.addEventListener('animationend',finish,{once:true});setTimeout(finish,650);});
  layer.classList.remove('white-sweep');layer.classList.add('afterglow');
  await new Promise(resolve=>setTimeout(resolve,1500));
  layer.remove();splitClones.forEach(node=>node.remove());if(app)app.style.visibility=previousVisibility;
