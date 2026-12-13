@@ -847,7 +847,7 @@ async function showCastrationRepeatCut(){
  const layer=document.createElement('div');layer.className='castration-repeat-cut-layer';layer.setAttribute('aria-hidden','true');
  const black=document.createElement('div'),red=document.createElement('div');black.className='castration-repeat-black-cut';red.className='castration-repeat-red-line';layer.append(black,red);document.body.appendChild(layer);
  requestAnimationFrame(()=>requestAnimationFrame(()=>layer.classList.add('active')));
- await new Promise(resolve=>{let settled=false;const finish=()=>{if(settled)return;settled=true;resolve();};red.addEventListener('animationend',finish,{once:true});setTimeout(finish,1150);});
+ await new Promise(resolve=>{let settled=false;const finish=()=>{if(settled)return;settled=true;resolve();};red.addEventListener('animationend',finish,{once:true});setTimeout(finish,1550);});
  layer.remove();splitClones.forEach(node=>node.remove());if(app)app.style.visibility=previousVisibility;
 }
 function combatSpeed(unit){return Number(unit?._roundSpeed)||0}
